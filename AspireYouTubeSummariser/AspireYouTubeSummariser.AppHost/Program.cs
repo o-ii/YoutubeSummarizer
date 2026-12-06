@@ -1,14 +1,18 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
-var config = builder.Configuration;
+builder.AddAzureContainerAppEnvironment("youtube-summarizer-env");
 
-var apiapp = builder.AddProject<Projects.AspireYouTubeSummariser_ApiApp>("apiapp")
+var openAiEndpoint = builder.AddParameter("openai-endpoint");
+var openAiApiKey = builder.AddParameter("openai-api-key", secret: true);
+var openAiDeploymentName = builder.AddParameter("openai-deployment-name");
+
+var apiapp = builder.AddDotnetProject("apiapp", "../../backend/AspireYouTubeSummariser.ApiApp/AspireYouTubeSummariser.ApiApp.csproj")
                     .WithExternalHttpEndpoints()
-                    .WithEnvironment("OpenAI__Endpoint", config["OpenAI:Endpoint"])
-                    .WithEnvironment("OpenAI__ApiKey", config["OpenAI:ApiKey"])
-                    .WithEnvironment("OpenAI__DeploymentName", config["OpenAI:DeploymentName"]);
+                    .WithEnvironment("OpenAI__Endpoint", openAiEndpoint)
+                    .WithEnvironment("OpenAI__ApiKey", openAiApiKey)
+                    .WithEnvironment("OpenAI__DeploymentName", openAiDeploymentName);
 
-builder.AddProject<Projects.AspireYouTubeSummariser_WebApp>("webapp")
+builder.AddDotnetProject("webapp", "../../frontend/AspireYouTubeSummariser.WebApp/AspireYouTubeSummariser.WebApp.csproj")
        .WithExternalHttpEndpoints()
        .WithReference(apiapp);
 
