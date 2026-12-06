@@ -59,16 +59,14 @@ app.MapGet("/weatherforecast", () =>
         .ToArray();
     return forecast;
 })
-.WithName("GetWeatherForecast")
-.WithOpenApi();
+.WithName("GetWeatherForecast");
 
 app.MapPost("/summarise", async ([FromBody] SummaryRequest req, YouTubeSummariserService service) =>
 {
     var summary = await service.SummariseAsync(req);
     return summary;
 })
-.WithName("GetSummary")
-.WithOpenApi();
+.WithName("GetSummary");
 
 app.Run();
 
@@ -99,7 +97,7 @@ class YouTubeSummariserService(IYouTubeVideo youtube, AzureOpenAIClient openai, 
         };
         var options = new ChatCompletionOptions()
         {
-            MaxTokens = int.TryParse(this._config["Prompt:MaxTokens"], out var maxTokens) ? maxTokens : 3000,
+            MaxOutputTokenCount = int.TryParse(this._config["Prompt:MaxTokens"], out var maxTokens) ? maxTokens : 3000,
             Temperature = float.TryParse(this._config["Prompt:Temperature"], out var temperature) ? temperature : 0.7f,
         };
 

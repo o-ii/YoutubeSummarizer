@@ -1,0 +1,8 @@
+{
+  "appHost": {
+    "path": "AspireYouTubeSummariser/AspireYouTubeSummariser.AppHost/AspireYouTubeSummariser.AppHost.csproj"
+  },
+  "sdk": {
+    "version": "17.0.1"
+  }
+}
